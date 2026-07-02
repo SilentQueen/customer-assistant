@@ -5,7 +5,7 @@ import { HumanMessage } from "@langchain/core/messages";
 
 const server = express();
 
-server.use(cors({ origin: "http://localhost:3000" }));
+server.use(cors({ origin: "http://localhost:5173" }));
 server.use(express.json());
 
 server.post("/chat", async (req, res) => {
