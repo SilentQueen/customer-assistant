@@ -1,32 +1,63 @@
-# React + TypeScript + Vite
+# Customer Assistant Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript chat interface for the customer service agent.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Real-time chat with AI customer assistant
+- Message history per session
+- Simple, responsive UI
+- Connects to backend API
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
 
-## Expanding the Oxlint configuration
+- Node.js 18+
+- pnpm
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+### Installation
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cd frontend
+pnpm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Development
+
+```bash
+pnpm dev
+```
+
+Opens at `http://localhost:5173`
+
+**Note:** Backend must be running on `http://localhost:3001` for chat to work.
+
+## Building
+
+```bash
+pnpm build
+```
+
+Produces optimized build in `dist/`
+
+## Tech Stack
+
+- React 18
+- TypeScript
+- Vite
+- Oxlint
+
+## How It Works
+
+1. User types a message in the chat input
+2. Message sent to backend `/chat` endpoint with thread ID `user-1`
+3. Backend returns AI response from agent
+4. Response displayed in chat history
+
+## Environment
+
+- Backend API: `http://localhost:3001`
+- Frontend: `http://localhost:5173` (dev) or custom host (production)
+
+To change backend URL, edit `App.tsx` line 25.
