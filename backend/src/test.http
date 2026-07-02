@@ -1,0 +1,19 @@
+### Get order status
+POST http://localhost:3001/chat
+Content-Type: application/json
+
+{
+  "message": "Where is order 12345?",
+  "threadId": "user-1"
+}
+
+###
+
+### Follow-up question
+POST http://localhost:3001/chat
+Content-Type: application/json
+
+{
+  "message": "why does ti arrive tomorrow?",
+  "threadId": "user-1"
+}
